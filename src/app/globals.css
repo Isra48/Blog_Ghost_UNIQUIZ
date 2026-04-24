@@ -1,26 +1,197 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@config "../../tailwind.config.ts";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Backgrounds / Surfaces ── */
+  --color-bg:             #0c0e12;
+  --color-surface:        #111318;
+  --color-surface-2:      #171a21;
+  --color-surface-inset:  #23262c;
+  --color-surface-glass:  rgba(35, 38, 44, 0.72);
+
+  /* ── Text ── */
+  --color-text-primary:   #f6f6fc;
+  --color-text-secondary: #aaabb0;
+  --color-muted:          #7f838f;
+
+  /* ── Accent ── */
+  --color-accent:         #ef415d;
+  --color-accent-hover:   #d63651;
+  --color-accent-soft:    rgba(239, 65, 93, 0.18);
+  --color-glow:           rgba(239, 65, 93, 0.26);
+
+  /* ── States ── */
+  --color-success:        #9dd6c5;
+  --color-success-soft:   rgba(157, 214, 197, 0.18);
+  --color-error:          #ef415d;
+
+  /* ── Borders ── */
+  --color-border:         rgba(255, 255, 255, 0.08);
+
+  /* ── Font ── */
+  --font-sans:    var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+
+  /* ── Radius ── */
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   32px;
+  --radius-full: 9999px;
+  --radius-card: 16px;
+  --radius-chip: 9999px;
+
+  /* ── Nav ── */
+  --height-nav: 64px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0c0e12;
+  color: #f6f6fc;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  min-height: 100vh;
+}
+
+/* ── Typography scale ── */
+.type-display {
+  font-size: 42px;
+  line-height: 46px;
+  letter-spacing: -1.5px;
+  font-weight: 800;
+}
+
+.type-headline {
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+
+.type-title {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.type-body {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.type-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.type-caption {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+/* ── Glass surface ── */
+.glass {
+  background: rgba(35, 38, 44, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Shadows / Elevation ── */
+.shadow-subtle   { box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12); }
+.shadow-card     { box-shadow: 0 10px 16px rgba(0, 0, 0, 0.16); }
+.shadow-floating { box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28); }
+.shadow-glow     { box-shadow: 0 12px 26px rgba(239, 65, 93, 0.22); }
+
+/* ── Gradient CTA ── */
+.btn-cta {
+  background: linear-gradient(to right, #f04964, #ea3e59);
+  box-shadow: 0 12px 26px rgba(239, 65, 93, 0.22);
+}
+.btn-cta:hover {
+  box-shadow: 0 14px 30px rgba(239, 65, 93, 0.32);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0c0e12; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #ef415d; }
+
+/* ── Selection ── */
+::selection {
+  background-color: #ef415d;
+  color: #f6f6fc;
+}
+
+/* ── Article prose ── */
+.prose-dark {
+  color: #f6f6fc;
+  line-height: 1.8;
+}
+.prose-dark h2 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: #f6f6fc;
+}
+.prose-dark h3 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  color: #f6f6fc;
+}
+.prose-dark p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+  color: #aaabb0;
+}
+.prose-dark strong {
+  color: #f6f6fc;
+  font-weight: 600;
+}
+.prose-dark ul,
+.prose-dark ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.prose-dark li {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  margin-bottom: 0.5rem;
+  color: #aaabb0;
+}
+.prose-dark a {
+  color: #ef415d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-dark a:hover {
+  color: #d63651;
 }

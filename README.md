@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ UniQuiz Blog
 
-## Getting Started
+> Blog educativo para estudiantes que se preparan para los exámenes de admisión universitaria en México — UNAM, IPN y UAM.
 
-First, run the development server:
+---
+
+## Stack
+
+| Tecnología | Rol |
+|-----------|-----|
+| **Next.js 16** (App Router) | Framework — SSG + ISR |
+| **TypeScript** | Tipado estricto |
+| **Tailwind CSS v4** | Design system |
+| **Zustand v5** | Estado global (filtros, paginación) |
+| **Ghost CMS** | CMS (conectar via `.env.local`) |
+| **use-debounce** | Optimización de requests |
+| **lucide-react** | Íconos |
+| **better-commits** | Commits interactivos |
+| **Docusaurus** | Documentación técnica |
+
+---
+
+## Inicio rápido
 
 ```bash
+# Instala dependencias
+npm install
+
+# Copia variables de entorno
+cp .env.local.example .env.local
+
+# Levanta el servidor
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+```bash
+npm run dev        # Desarrollo con hot reload
+npm run build      # Build de producción
+npm run start      # Servidor de producción
+npm run commit     # Commit interactivo (better-commits)
+npm run docs       # Documentación en http://localhost:3001
+npm run docs:build # Build de la documentación
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Conectar Ghost CMS
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+El proyecto corre con **datos mock** por defecto (`src/data/articles.ts`).
+Para conectarlo a Ghost:
 
-## Deploy on Vercel
+1. Crea una instancia Ghost (ghost.io o self-hosted)
+2. Ve a **Settings → Integrations → Add custom integration**
+3. Copia el **Content API Key**
+4. Llena `.env.local`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```env
+GHOST_URL=https://tu-blog.ghost.io
+GHOST_CONTENT_API_KEY=tu_content_api_key
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La app detecta automáticamente las variables — no necesitas cambiar código.
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+├── app/                  # Rutas (Next.js App Router)
+│   ├── layout.tsx        # Layout raíz
+│   ├── page.tsx          # Home
+│   └── blog/
+│       ├── page.tsx      # Listado con filtros
+│       └── [slug]/       # Artículo individual
+├── components/           # Componentes UI
+├── data/articles.ts      # Mock data (10 artículos)
+├── lib/ghost/            # Cliente Ghost + transform
+├── store/blog.ts         # Zustand store
+└── types/index.ts        # Tipos TypeScript
+```
+
+---
+
+## Design tokens
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `bg` | `#0d0d0d` | Fondo principal |
+| `surface` | `#1a1a1a` | Cards |
+| `accent` | `#e8472a` | Rojo UniQuiz |
+| `muted` | `#999999` | Texto secundario |
+| `border` | `#2a2a2a` | Bordes |
+| Font sans | Inter | Cuerpo de texto |
+| Font display | Syne | Títulos |
+
+---
+
+## Commits
+
+Este proyecto usa **better-commits** para commits descriptivos en español.
+
+```bash
+npm run commit
+```
+
+Los commits se documentan automáticamente en `.ai/CONTEXT.md` y `docs/docs/changelog.md` via el hook `.githooks/post-commit`.
+
+---
+
+## Documentación
+
+```bash
+npm run docs
+```
+
+Abre **http://localhost:3001** — documentación técnica completa con Docusaurus.
+
+---
+
+## Licencia
+
+Privado — © 2026 UniQuiz. Hecho en México con cafeína y desvelos. ☕
